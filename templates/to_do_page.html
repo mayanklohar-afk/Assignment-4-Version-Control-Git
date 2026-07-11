@@ -11,7 +11,13 @@
 
     <!-- The form sends a POST request to the /submittodoitem route -->
     <form action="/submittodoitem" method="POST">
-        
+     
+        <div>
+            <label for="itemID">Item ID:</label><br>
+            <input type="text" id="itemID" name="itemID" required>
+        </div>
+        <br>
+
         <div>
             <label for="itemName">Item Name:</label><br>
             <!-- The 'name' attribute must exactly match what your backend expects -->
