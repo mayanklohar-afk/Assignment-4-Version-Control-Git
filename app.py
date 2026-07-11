@@ -24,6 +24,25 @@ try:
 except Exception as e:
     print(f"MongoDB Connection Error: {e}")
 
+# --- Requirement: Submit To-Do Item ---
+@app.route('/submittodoitem', methods=['POST'])
+def submit_todo_item():
+    # 1. Extract the data sent from the HTML form
+    item_name = request.form.get('itemName')
+    item_description = request.form.get('itemDescription')
+
+    # 2. Package the data into a Python dictionary
+    new_todo = {
+        "itemName": item_name,
+        "itemDescription": item_description
+    }
+
+    # 3. Insert the document into your MongoDB collection using your variable name
+    collection.insert_one(new_todo)
+
+    # 4. Send the user a success response 
+    return "To-Do item successfully added to the database!"
+
 # --- Requirement 1: The /api Route ---
 @app.route('/api', methods=['GET'])
 def get_api_data():
