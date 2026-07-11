@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Data</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 400px; margin: 50px auto; }
+        .error { color: #D8000C; background-color: #FFBABA; padding: 10px; margin-bottom: 15px; border-radius: 4px; }
+        input { display: block; width: 100%; margin-bottom: 15px; padding: 8px; }
+        button { padding: 10px 15px; background-color: #0056b3; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h2>Submit to MongoDB Atlas</h2>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <button type="submit">Submit Data</button>
+    </form>
+
+</body>
+</html>
