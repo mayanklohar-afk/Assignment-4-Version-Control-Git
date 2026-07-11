@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do Page</title>
+</head>
+<body>
+
+    <h2>Add a New To-Do Item</h2>
+
+    <!-- The form sends a POST request to the /submittodoitem route -->
+    <form action="/submittodoitem" method="POST">
+        
+        <div>
+            <label for="itemName">Item Name:</label><br>
+            <!-- The 'name' attribute must exactly match what your backend expects -->
+            <input type="text" id="itemName" name="itemName" required>
+        </div>
+        <br>
+
+        <div>
+            <label for="itemDescription">Item Description:</label><br>
+            <!-- A textarea is usually best for descriptions -->
+            <textarea id="itemDescription" name="itemDescription" rows="4" cols="30" required></textarea>
+        </div>
+        <br>
+
+        <button type="submit">Add Item</button>
+        
+    </form>
+
+</body>
+</html>
